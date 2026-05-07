@@ -2,8 +2,6 @@
 
 > A serverless, end-to-end data intelligence platform that collects multi-source financial data, processes it through a medallion architecture, runs NLP analysis, and generates AI-powered intelligence reports — all on AWS.
 
-[Serverless_AI_Blueprint.pptx](https://github.com/user-attachments/files/26173235/Serverless_AI_Blueprint.pptx)
-
 ![Architecture](docs/architecture.png?v=2)
 
 ## 🎯 What It Does
@@ -142,14 +140,11 @@ Step Functions (orchestrator)
 
 **Frontend:** Vanilla JavaScript, CSS custom properties, hosted on S3
 
-https://github.com/user-attachments/assets/7c8f1392-8f0d-4663-adfd-170fe2f0c94c
-
-https://github.com/user-attachments/assets/148dbcbe-aabb-4cde-ab35-c0cb9b07c566
 
 ## 📁 Project Structure
 
 ```
-company-intel-platform/
+aws-financial-intel-pipeline/
 ├── lambda/
 │   ├── sec-edgar-collector/
 │   │   └── sec_edgar_collector.py
@@ -199,7 +194,7 @@ company-intel-platform/
 
 ### Step 1: S3 Data Lake
 
-Create bucket `company-intel-datalake-{yourname}` with folders:
+Create bucket `aws-financial-intel-pipeline-{yourname}` with folders:
 ```
 bronze/sec-filings/  bronze/news/  bronze/social/
 silver/filings/  silver/articles/  silver/social/
@@ -208,7 +203,7 @@ gold/sentiment/  gold/reports/
 
 ### Step 2: Secrets Manager
 
-Store API keys in `company-intel/api-keys`:
+Store API keys in `aws-financial-intel/api-keys`:
 ```json
 { "newsapi_key": "your-key-here" }
 ```
@@ -231,18 +226,18 @@ Deploy all 8 functions using Python 3.12 runtime with the IAM role above. Set ha
 
 ### Step 5: Step Functions
 
-Create state machine `company-intel-pipeline` using the definition in `step-functions/pipeline-definition.json`.
+Create state machine `aws-financial-intel-pipeline` using the definition in `step-functions/pipeline-definition.json`.
 
 ### Step 6: DynamoDB
 
-Create table `company-intel-reports`:
+Create table `aws-financial-intel-reports`:
 - Partition key: `ticker` (String)
 - Sort key: `generated_at` (String)
 - Capacity: On-demand
 
 ### Step 7: API Gateway
 
-Create REST API `company-intel-api` with 4 routes (see REST API section above), all using Lambda proxy integration to `api-handler`.
+Create REST API `aws-financial-intel-api` with 4 routes (see REST API section above), all using Lambda proxy integration to `api-handler`.
 
 ### Step 8: Frontend
 
@@ -282,7 +277,6 @@ Enable S3 static website hosting and upload `frontend/index.html`.
 | **Hacker News over Reddit** | No API registration required; Algolia search API is fast and free |
 | **Claude 3.5 Haiku** | Best cost/quality ratio for structured report generation; ~$0.003 per report |
 
-<img width="4798" height="6237" alt="NotebookLM Mind Map (1)" src="https://github.com/user-attachments/assets/c00e44b3-bf6c-472d-a41b-a8be47edcf90" />
 
 ## 📈 Performance
 
@@ -310,12 +304,6 @@ Enable S3 static website hosting and upload `frontend/index.html`.
 * **Custom Machine Learning:** Train custom predictive models using **Amazon SageMaker** and implement vector-based semantic search with **OpenSearch Serverless**.
 * **Advanced Media Analysis:** Incorporate **Amazon Rekognition** to read and analyze the charts and images embedded inside SEC PDF filings.
 * **Multilingual & Audio Reports:** Offer AI intelligence reports in multiple languages and as playable audio files using **Amazon Translate** and **Amazon Polly**.
-
-## 👤 Author
-
-**Satvik Tanuboddi**
-- Master's in Business Analytics & Information Systems (STEM) — University of South Florida
-- [LinkedIn](https://linkedin.com/in/satvik-tanuboddi) | [GitHub](https://github.com/SatvikReddyTanuboddi1)
 
 ## 📄 License
 
